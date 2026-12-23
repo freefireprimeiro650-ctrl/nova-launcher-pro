@@ -12,9 +12,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Instalar Android SDK
-        run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" > /dev/null
+      - uses: android-actions/setup-android@v3
+      - name: Instalar plataforma e build-tools
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
       - name: Compilar APK
         env:
           ANDROID_JAR: ${{ env.ANDROID_HOME }}/platforms/android-34/android.jar
